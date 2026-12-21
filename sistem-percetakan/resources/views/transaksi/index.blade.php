@@ -1,0 +1,13 @@
+@extends('layouts.dashboard')
+@section('title', 'Transaksi')
+@section('content')
+<div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-4"><div><h2 class="fw-bold mb-1">Transaksi</h2><p class="text-secondary mb-0">Kelola pesanan dan transaksi percetakan.</p></div><a href="{{ route('transaksi.create') }}" class="btn btn-primary align-self-start"><i class="bi bi-receipt-cutoff me-1"></i> Input Transaksi</a></div>
+@if (session('success')) <div class="alert alert-success alert-dismissible fade show" role="alert"><i class="bi bi-check-circle me-1"></i>{{ session('success') }}<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tutup"></button></div> @endif
+@if (session('error')) <div class="alert alert-danger alert-dismissible fade show" role="alert"><i class="bi bi-exclamation-triangle me-1"></i>{{ session('error') }}<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tutup"></button></div> @endif
+
+<form method="get" class="row g-2 mb-3"><div class="col-12 col-md-5"><input type="search" name="q" value="{{ $q }}" class="form-control" placeholder="Cari pelanggan atau layanan..."></div><div class="col-auto"><button class="btn btn-outline-primary"><i class="bi bi-search me-1"></i> Cari</button> <a href="{{ route('transaksi.index') }}" class="btn btn-outline-secondary">Reset</a></div></form>
+<div class="card border-0 shadow-sm"><div class="table-responsive"><table class="table table-hover align-middle mb-0"><thead class="table-light"><tr><th>NO</th><th>PELANGGAN</th><th>LAYANAN</th><th>TGL MASUK</th><th>TGL SELESAI</th><th>JUMLAH</th><th>TOTAL</th><th>AKSI</th></tr></thead><tbody>
+@forelse ($transaksi as $row)<tr><td>{{ $transaksi->firstItem() + $loop->index }}</td><td>{{ $row->pelanggan?->pel_nama ?? '-' }}</td><td>{{ $row->layanan?->lay_jenis ?? '-' }}</td><td>{{ $row->trans_tgl_masuk->format('d-m-Y') }}</td><td>{{ $row->trans_tgl_selesai->format('d-m-Y') }}</td><td>{{ number_format($row->trans_berat, 0, ',', '.') }} lembar</td><td class="fw-semibold">Rp {{ number_format($row->trans_total, 0, ',', '.') }}</td><td><div class="d-flex gap-2"><a href="{{ route('transaksi.edit', $row) }}" class="btn btn-warning btn-sm"><i class="bi bi-pencil-square"></i> Edit</a><form action="{{ route('transaksi.destroy', $row) }}" method="post" onsubmit="return confirm('Yakin ingin menghapus transaksi ini?')">@csrf @method('DELETE')<button class="btn btn-danger btn-sm"><i class="bi bi-trash"></i> Hapus</button></form></div></td></tr>
+@empty <tr><td colspan="8" class="text-center text-secondary py-4">Belum ada transaksi.</td></tr> @endforelse
+</tbody></table></div><div class="card-body">{{ $transaksi->links() }}</div></div>
+@endsection
