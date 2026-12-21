@@ -1,0 +1,21 @@
+PEMBARUAN TAMPILAN RESPONSIF PROJECT 7
+
+Perubahan tampilan dilakukan tanpa mengubah alur MVC, controller, model, maupun struktur database.
+
+Bagian yang diperbaiki:
+1. Sidebar dapat dibuka dan ditutup pada layar kecil, termasuk melalui tombol tutup, area overlay, tombol Escape, dan tautan menu.
+2. Navbar, area konten, footer, serta halaman login menyesuaikan ukuran layar.
+3. Tabel Mahasiswa, Dosen, Matakuliah, dan User berubah menjadi daftar berbentuk kartu pada layar ponsel. Pada tablet, tabel tetap dapat digeser secara horizontal.
+4. Formulir dan tombol aksi menyesuaikan lebar layar ponsel.
+5. Bootstrap tetap menggunakan file lokal yang sudah tersedia di project.
+
+Cara menguji:
+1. Ekstrak project ke folder htdocs.
+2. Jalankan Apache dan MySQL dari XAMPP.
+3. Buka aplikasi melalui http://localhost/project7/.
+4. Login, lalu buka menu Dashboard, Mahasiswa, Dosen, Matakuliah, dan User.
+5. Tekan Ctrl + Shift + M di Chrome untuk membuka Device Toolbar, lalu pilih ukuran ponsel.
+6. Periksa tombol menu, tabel, formulir, dan tombol aksi.
+
+Catatan:
+Pembaruan ini berfokus pada tampilan responsif. Database dan fungsi aplikasi tetap mengikuti project asal. Pengujian akhir tetap perlu dilakukan pada instalasi XAMPP dan database milik pengguna.

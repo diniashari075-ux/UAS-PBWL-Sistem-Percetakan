@@ -1,0 +1,41 @@
+PROJECT 8 - CRUD DOSEN DAN MATA KULIAH
+======================================
+
+Isi patch:
+- CRUD Dosen: NIDN, nama, email, nomor HP
+- CRUD Mata Kuliah: kode MK, nama mata kuliah, SKS, semester
+- Validasi input dan keunikan NIDN/email/kode MK
+- Notifikasi berhasil dan konfirmasi hapus
+- Dua migration database
+- Route resource untuk kedua modul
+
+CARA MEMASANG
+1. Ekstrak ZIP ini.
+2. Salin folder app, database, resources, dan routes ke folder project Laravel:
+   C:\xampp83baru\htdocs\project8
+3. Jika Windows bertanya apakah file routes/web.php akan diganti, pilih Replace.
+   File web.php di patch sudah mempertahankan route welcome, dashboard, dan mahasiswa.
+4. Pastikan file .env tetap menggunakan:
+   CACHE_STORE=file
+   SESSION_DRIVER=file
+   DB_CONNECTION=mysql
+   DB_DATABASE=dbakademik8
+   DB_USERNAME=root
+   DB_PASSWORD= (sesuaikan dengan MySQL lokal)
+5. Jalankan terminal pada folder project, lalu jalankan:
+   php artisan optimize:clear
+   php artisan migrate
+   php artisan route:list
+6. Jalankan server jika belum berjalan:
+   php artisan serve
+
+BUKA HALAMAN
+- http://127.0.0.1:8000/dosen
+- http://127.0.0.1:8000/matakuliah
+
+CATATAN
+- Jangan jalankan migrate:fresh karena akan menghapus tabel dan data yang sudah ada.
+- Data Dosen dan Mata Kuliah akan tersimpan di database MySQL dbakademik8.
+- Kolom yang dipakai:
+  Dosen: nidn, nama, email, no_hp.
+  Mata Kuliah: kode_mk, nama_mk, sks, semester.

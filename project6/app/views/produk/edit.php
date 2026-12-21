@@ -1,0 +1,9 @@
+<h2>Edit Produk</h2>
+<?php $r=$data['row']; ?>
+<form action="<?= URL ?>/produk/update" method="post" enctype="multipart/form-data">
+    <input type="hidden" name="token" value="<?= htmlspecialchars($data['token']) ?>">
+<input type="hidden" name="produk_id" value="<?= (int)$r['produk_id'] ?>">
+<table class="table table-hover"><tr><td>Kategori</td><td><select class="form-select" name="produk_id_kat" required><?php foreach ($data['listkategori'] as $k): ?><option value="<?= (int)$k['kat_id'] ?>" <?= $k['kat_id']==$r['produk_id_kat']?'selected':'' ?>><?= htmlspecialchars($k['kat_nama']) ?></option><?php endforeach; ?></select></td></tr>
+<?php foreach (['produk_kode'=>'Kode Produk','produk_nama'=>'Nama Produk','produk_hrg'=>'Harga Produk'] as $key=>$label): ?><tr><td><?= $label ?></td><td><input class="form-control" name="<?= $key ?>" type="<?= $key==='produk_hrg'?'number':'text' ?>" value="<?= htmlspecialchars((string)$r[$key]) ?>" required></td></tr><?php endforeach; ?>
+<tr><td>Gambar Produk</td><td><?php if (!empty($r['produk_gambar'])): ?><img src="<?= URL ?>/uploads/produk/<?= rawurlencode($r['produk_gambar']) ?>" alt="Gambar saat ini" width="120" class="img-thumbnail mb-2"><br><?php endif; ?><input class="form-control" type="file" name="produk_gambar" accept="image/jpeg,image/png,image/webp" onchange="const f=this.files[0];const p=document.getElementById('preview');if(f){p.src=URL.createObjectURL(f);p.hidden=false;}else{p.hidden=true;}"><small class="text-muted">JPG, PNG, WEBP. Maksimal 2 MB. Kosongkan jika tidak ingin mengganti gambar.</small><br><img id="preview" hidden alt="Preview gambar" style="max-width:150px;max-height:150px" class="mt-2"></td></tr>
+<tr><td></td><td><button class="btn btn-primary">SIMPAN</button> <a class="btn btn-secondary" href="<?= URL ?>/produk">Batal</a></td></tr></table></form>
